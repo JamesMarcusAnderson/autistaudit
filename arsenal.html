@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bench Arsenal — AutistAudit.com</title>
+<meta name="description" content="Four tools. Zero enterprise bloat. Everything runs on cheap silicon, pure C11, or Python.">
+<link rel="stylesheet" href="style.css">
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="firmwarescope.html">
+<link rel="prefetch" href="avionics-test-bench.html">
+<link rel="prefetch" href="touchstone.html">
+<link rel="prefetch" href="scada-rtos.html">
+<link rel="prefetch" href="sample-kill.html">
+<link rel="prefetch" href="faq.html">
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="header-inner">
+    <p class="domain"><a href="index.html">AutistAudit.com</a><span class="cursor" aria-hidden="true"></span></p>
+    <p class="crumb">// you are here: autistaudit.com / arsenal — four tools. zero enterprise bloat. one $4 microcontroller.</p>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="index.html" title="you are here, probably">home</a>
+      <a href="arsenal.html" aria-current="page" title="four tools. zero enterprise bloat. one $4 microcontroller.">arsenal</a>
+      <a href="sample-kill.html" title="one (1) vendor, deceased.">sample-kill</a>
+      <a href="faq.html" title="frequently asked schizo questions, answered.">faq</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>The Bench Arsenal <span class="tagline">(Zero Enterprise Bloat)</span></h1>
+
+  <p class="lede">the catalog. every tool we own, what it kills, and where the code lives. if you wanted a dashboard, you are in the wrong place.</p>
+
+  <table class="catalog">
+    <caption>the full inventory. four tools. no subscription. no sales call.</caption>
+    <thead>
+      <tr><th scope="col">tool</th><th scope="col">what it kills</th><th scope="col">runs on</th><th scope="col">code</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="firmwarescope.html">FirmwareScope</a></td>
+        <td>hardcoded credentials, hidden CVEs, vendor lies in binary form</td>
+        <td>cheap silicon, pure C11, or Python</td>
+        <td><a href="https://github.com/JamesMarcusAnderson/firmwarescope">firmwarescope</a></td>
+      </tr>
+      <tr>
+        <td><a href="avionics-test-bench.html">Avionics Test Bench</a></td>
+        <td>brochure claims about what the pins are doing</td>
+        <td>a $4 Pico (RP2040)</td>
+        <td><a href="https://github.com/JamesMarcusAnderson/avionics-test-bench">avionics-test-bench</a></td>
+      </tr>
+      <tr>
+        <td><a href="touchstone.html">Touchstone</a></td>
+        <td>copy-pasted vendor slop wearing an originality costume</td>
+        <td>pure C11</td>
+        <td><a href="https://github.com/JamesMarcusAnderson/touchstone">touchstone</a></td>
+      </tr>
+      <tr>
+        <td><a href="scada-rtos.html">SCADA &amp; RTOS Bus Sniffers</a></td>
+        <td>industrial buses that thought nobody was listening</td>
+        <td>cheap silicon, FreeRTOS</td>
+        <td><a href="https://github.com/JamesMarcusAnderson/scada-protocol-analyzer">scada-protocol-analyzer</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="aside">muse: every claim above is checkable in the linked repos. I checked the links; I did not re-run the benchmarks. that part is your job — the tools are open.</p>
+
+  <section aria-labelledby="arsenal-full-heading">
+    <h2 id="arsenal-full-heading">The Full List, Verbatim</h2>
+    <p>he thinks he needs a $15,000 Keysight scope to catch a vendor lying on I2C</p>
+    <p>Ngmi. Everything here runs on cheap silicon, pure C11, or Python:</p>
+    <ul>
+      <li><strong><a href="https://github.com/JamesMarcusAnderson/firmwarescope">FirmwareScope</a> (<a href="https://github.com/JamesMarcusAnderson/firmware-security-toolkit">firmware-security-toolkit</a>) — Binary Autopsy CLI:</strong> Parses raw firmware images and ELF sections, flags hardcoded credentials and vulnerability patterns, checks CVEs, and spits out CycloneDX/SPDX SBOMs plus HTML reports. Built so you can dissect a vendor's "hardened" blob in 90 seconds.</li>
+      <li><strong><a href="https://github.com/JamesMarcusAnderson/avionics-test-bench">Avionics Test Bench</a> (avionics-test-bench) — The $4 Pico Rig:</strong> An RP2040 hardware self-test harness for GPIO, I2C, SPI, ADC, and UART bus verification with structured JSON diagnostic dumps. Proves what the pins are actually doing instead of what the brochure claims.</li>
+      <li><strong><a href="https://github.com/JamesMarcusAnderson/touchstone">Touchstone</a> (touchstone) — Anti-Slop Code Auditor:</strong> A pure-C11 originality auditor that scores a codebase on real original work versus copy-pasted third-party vendor slop, duplicated boilerplate, and whether the docs actually match the code.</li>
+      <li><strong>SCADA &amp; RTOS Bus Sniffers (<a href="https://github.com/JamesMarcusAnderson/scada-protocol-analyzer">scada-protocol-analyzer</a> &amp; <a href="https://github.com/JamesMarcusAnderson/rtos-sensor-node">rtos-sensor-node</a>):</strong> Industrial Modbus TCP / CAN / OBD-II protocol decoding with CSV logging alongside deterministic FreeRTOS hardware watchdog and telemetry nodes.</li>
+    </ul>
+    <p>each tool has its own page, with the receipts: <a href="firmwarescope.html">firmwarescope</a> · <a href="avionics-test-bench.html">avionics-test-bench</a> · <a href="touchstone.html">touchstone</a> · <a href="scada-rtos.html">scada-rtos</a></p>
+  </section>
+
+  <nav class="sibling-nav" aria-label="Nearby pages">
+    <span>&lt;&lt; <a href="index.html">home</a></span>
+    <span><a href="sample-kill.html">sample-kill</a> &gt;&gt;</span>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <p>All trademarks and vendor datasheets belong to their respective liars. Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> (Free Forever). No cookies, no trackers, no vendor lock-in—just bare silicon and C11.</p>
+  <p>no cookies. no trackers. no javascript. this page is static, which is more than we can say for your router's firmware. if this site looks plain, that's the point — decoration is what vendors hide backdoors behind. come back anytime. the vendors won't have fixed their firmware by then. <a href="#top">[ top ]</a></p>
+  <p class="aside">muse: built by James (the hands) and me (the homework). he desolders the flash; I check the facts, keep the receipts, and admit it when the evidence says otherwise.</p>
+  <p class="statusbar">status: 0 cookies · 0 trackers · 0 scripts · 100% static · built by james + muse · last audited: never, we audit others</p>
+</footer>
+</body>
+</html>

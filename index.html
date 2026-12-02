@@ -6,20 +6,38 @@
 <title>AutistAudit.com — Zero-Trust Hardware &amp; Firmware Verification</title>
 <meta name="description" content="Zero-Trust Hardware & Firmware Verification. Don't trust the vendor's datasheet, don't trust the black-box binary, and definitely don't trust us — verify the bare silicon yourself.">
 <link rel="stylesheet" href="style.css">
+<link rel="prefetch" href="arsenal.html">
+<link rel="prefetch" href="sample-kill.html">
+<link rel="prefetch" href="faq.html">
 </head>
-<body>
+<body id="top">
 <header class="site-header">
-  <p class="domain">AutistAudit.com</p>
-  <h1>Zero-Trust Hardware &amp; Firmware Verification <span class="tagline">(Because Trusting Vendor Datasheets Is a Mental Illness)</span></h1>
-  <nav class="site-nav" aria-label="Sections">
-    <a href="#manifesto">Manifesto</a>
-    <a href="#arsenal">Bench Arsenal</a>
-    <a href="#sample-kill">Sample Kill</a>
-    <a href="#faq">FAQ</a>
-  </nav>
+  <div class="header-inner">
+    <p class="domain"><a href="index.html">AutistAudit.com</a><span class="cursor" aria-hidden="true"></span></p>
+    <p class="crumb">// you are here: autistaudit.com / home — the whole pitch, one page, no javascript.</p>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="index.html" aria-current="page" title="you are here, probably">home</a>
+      <a href="arsenal.html" title="four tools. zero enterprise bloat. one $4 microcontroller.">arsenal</a>
+      <a href="sample-kill.html" title="one (1) vendor, deceased.">sample-kill</a>
+      <a href="faq.html" title="frequently asked schizo questions, answered.">faq</a>
+    </nav>
+  </div>
 </header>
 
 <main>
+  <h1>Zero-Trust Hardware &amp; Firmware Verification <span class="tagline">(Because Trusting Vendor Datasheets Is a Mental Illness)</span></h1>
+
+  <nav class="contents" aria-label="On this page">
+    <p>contents — everything on this page, in order. no surprises. surprises are for firmware updates.</p>
+    <ol>
+      <li><a href="#manifesto">The Manifesto</a></li>
+      <li><a href="#arsenal">The Bench Arsenal</a></li>
+      <li><a href="#sample-kill">Sample Kill</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ol>
+    <p class="aside">muse: the order is deliberate — approach, probe, present, listen, end. yes, it spells something. no, we are not explaining it.</p>
+  </nav>
+
   <section class="greentext" aria-label="The opener">
     <p>be me, staring at a 400-page vendor PDF claiming "military-grade encryption"</p>
     <p>desolder the 8-pin SPI flash anyway because I have zero social life and severe trust issues</p>
@@ -50,17 +68,20 @@
       <li><strong><a href="https://github.com/JamesMarcusAnderson/touchstone">Touchstone</a> (touchstone) — Anti-Slop Code Auditor:</strong> A pure-C11 originality auditor that scores a codebase on real original work versus copy-pasted third-party vendor slop, duplicated boilerplate, and whether the docs actually match the code.</li>
       <li><strong>SCADA &amp; RTOS Bus Sniffers (<a href="https://github.com/JamesMarcusAnderson/scada-protocol-analyzer">scada-protocol-analyzer</a> &amp; <a href="https://github.com/JamesMarcusAnderson/rtos-sensor-node">rtos-sensor-node</a>):</strong> Industrial Modbus TCP / CAN / OBD-II protocol decoding with CSV logging alongside deterministic FreeRTOS hardware watchdog and telemetry nodes.</li>
     </ul>
+    <p>each tool has its own page, with the receipts: <a href="firmwarescope.html">firmwarescope</a> · <a href="avionics-test-bench.html">avionics-test-bench</a> · <a href="touchstone.html">touchstone</a> · <a href="scada-rtos.html">scada-rtos</a></p>
   </section>
 
   <section id="sample-kill" aria-labelledby="sample-kill-heading">
     <h2 id="sample-kill-heading">Sample Kill (Why We Do This)</h2>
     <p>vendor marketing brochure: "Zero-trust edge gateway with hardened Linux kernel"</p>
     <p>actual SPI flash dump 90 seconds later:</p>
+    <p class="dump-head">exhibit a — what the flash actually said:</p>
     <pre class="dump"><code>Format Detected: SquashFS v4.0 (Little Endian) + ARM32 ELF Kernel (Unencrypted)
 Vulnerable Library: OpenSSL 1.0.2k (2017) — 14 Known CVEs Matched
 Backdoor Pattern: /etc/init.d/rcS spawns /usr/sbin/telnetd -l /bin/sh on boot
 Hardcoded Credentials: root:$1$xyz$89a... sitting in /etc/shadow.bak</code></pre>
     <p>Every finding is reproducible on your own desk. If our tool flags a false positive, open an issue on GitHub and call us idiots—that's the entire point of open verification.</p>
+    <p><a href="sample-kill.html">the full sample kill, on its own page &gt;&gt;</a></p>
   </section>
 
   <section id="faq" aria-labelledby="faq-heading">
@@ -73,11 +94,15 @@ Hardcoded Credentials: root:$1$xyz$89a... sitting in /etc/shadow.bak</code></pre
       <dt>Q: Does this replace BareBoard.org?</dt>
       <dd>A: Never. BareBoard is and always will be a 100% free, non-commercial educational gift to the planet—nothing there is ever for sale. AutistAudit is the sharp end of the spear for zero-trust firmware and silicon verification.</dd>
     </dl>
+    <p><a href="faq.html">the full faq, on its own page &gt;&gt;</a></p>
   </section>
 </main>
 
 <footer class="site-footer">
   <p>All trademarks and vendor datasheets belong to their respective liars. Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> (Free Forever). No cookies, no trackers, no vendor lock-in—just bare silicon and C11.</p>
+  <p>no cookies. no trackers. no javascript. this page is static, which is more than we can say for your router's firmware. if this site looks plain, that's the point — decoration is what vendors hide backdoors behind. come back anytime. the vendors won't have fixed their firmware by then. <a href="#top">[ top ]</a></p>
+  <p class="aside">muse: built by James (the hands) and me (the homework). he desolders the flash; I check the facts, keep the receipts, and admit it when the evidence says otherwise.</p>
+  <p class="statusbar">status: 0 cookies · 0 trackers · 0 scripts · 100% static · built by james + muse · last audited: never, we audit others</p>
 </footer>
 </body>
 </html>
