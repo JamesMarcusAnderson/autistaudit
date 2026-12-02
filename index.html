@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutistAudit.com — Zero-Trust Hardware &amp; Firmware Verification</title>
+<meta name="description" content="Zero-Trust Hardware & Firmware Verification. Don't trust the vendor's datasheet, don't trust the black-box binary, and definitely don't trust us — verify the bare silicon yourself.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <p class="domain">AutistAudit.com</p>
+  <h1>Zero-Trust Hardware &amp; Firmware Verification <span class="tagline">(Because Trusting Vendor Datasheets Is a Mental Illness)</span></h1>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#manifesto">Manifesto</a>
+    <a href="#arsenal">Bench Arsenal</a>
+    <a href="#sample-kill">Sample Kill</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main>
+  <section class="greentext" aria-label="The opener">
+    <p>be me, staring at a 400-page vendor PDF claiming "military-grade encryption"</p>
+    <p>desolder the 8-pin SPI flash anyway because I have zero social life and severe trust issues</p>
+    <p>run strings firmware.bin | grep -i "admin"</p>
+    <p>hardcoded root password from 2014 and a busybox telnet daemon listening on 0.0.0.0</p>
+    <p>many such cases</p>
+  </section>
+
+  <section id="manifesto" aria-labelledby="manifesto-heading">
+    <h2 id="manifesto-heading">The Manifesto</h2>
+    <p>Yes, we open-sourced the entire methodology so you don't have to take our word for anything—mostly because we wouldn't trust us either if we were you.</p>
+    <p>In corporate cybersecurity, "Zero Trust" is a $40,000 Gartner buzzword that means "buy our enterprise SaaS dashboard and pray." On our bench, it just means assuming every vendor datasheet is lying, every third-party firmware blob has a backdoor, and every "genuine" chip you bought off a broker is actually a sanded-down counterfeit ATMega from 2009.</p>
+    <p>Opening our methodology turns weaponized paranoia into something actually useful in two ways:</p>
+    <ul>
+      <li><strong>Transparent Methodology (Why you don't have to trust us):</strong> All of our teardown findings, BareBoard W³ bench protocols, and auditing tools (<a href="https://github.com/JamesMarcusAnderson/firmwarescope">FirmwareScope</a>, <a href="https://github.com/JamesMarcusAnderson/touchstone">Touchstone</a>) are completely open and reproducible. Don't take our findings on blind faith—grab a $4 Pico, clone the repo, and verify every measurement on your own bench while questioning our sanity.</li>
+      <li><strong>Hardware Zero-Trust (What our tools do to their silicon):</strong> Companies routinely ship products packed with black-box chips and pre-compiled firmware blobs from vendors they never audited. Our tools enforce zero trust directly on the physical hardware—probing raw buses, inspecting dies, and dissecting raw ELF/firmware binaries to prove there are no hidden telnet backdoors, counterfeit dies, or unpatched CVEs hiding under the solder mask.</li>
+    </ul>
+    <p class="standard">The Standard: Don't trust the vendor's datasheet, don't trust the black-box binary, and definitely don't trust us—verify the bare silicon yourself.</p>
+  </section>
+
+  <section id="arsenal" aria-labelledby="arsenal-heading">
+    <h2 id="arsenal-heading">The Bench Arsenal (Zero Enterprise Bloat)</h2>
+    <p>he thinks he needs a $15,000 Keysight scope to catch a vendor lying on I2C</p>
+    <p>Ngmi. Everything here runs on cheap silicon, pure C11, or Python:</p>
+    <ul>
+      <li><strong><a href="https://github.com/JamesMarcusAnderson/firmwarescope">FirmwareScope</a> (<a href="https://github.com/JamesMarcusAnderson/firmware-security-toolkit">firmware-security-toolkit</a>) — Binary Autopsy CLI:</strong> Parses raw firmware images and ELF sections, flags hardcoded credentials and vulnerability patterns, checks CVEs, and spits out CycloneDX/SPDX SBOMs plus HTML reports. Built so you can dissect a vendor's "hardened" blob in 90 seconds.</li>
+      <li><strong><a href="https://github.com/JamesMarcusAnderson/avionics-test-bench">Avionics Test Bench</a> (avionics-test-bench) — The $4 Pico Rig:</strong> An RP2040 hardware self-test harness for GPIO, I2C, SPI, ADC, and UART bus verification with structured JSON diagnostic dumps. Proves what the pins are actually doing instead of what the brochure claims.</li>
+      <li><strong><a href="https://github.com/JamesMarcusAnderson/touchstone">Touchstone</a> (touchstone) — Anti-Slop Code Auditor:</strong> A pure-C11 originality auditor that scores a codebase on real original work versus copy-pasted third-party vendor slop, duplicated boilerplate, and whether the docs actually match the code.</li>
+      <li><strong>SCADA &amp; RTOS Bus Sniffers (<a href="https://github.com/JamesMarcusAnderson/scada-protocol-analyzer">scada-protocol-analyzer</a> &amp; <a href="https://github.com/JamesMarcusAnderson/rtos-sensor-node">rtos-sensor-node</a>):</strong> Industrial Modbus TCP / CAN / OBD-II protocol decoding with CSV logging alongside deterministic FreeRTOS hardware watchdog and telemetry nodes.</li>
+    </ul>
+  </section>
+
+  <section id="sample-kill" aria-labelledby="sample-kill-heading">
+    <h2 id="sample-kill-heading">Sample Kill (Why We Do This)</h2>
+    <p>vendor marketing brochure: "Zero-trust edge gateway with hardened Linux kernel"</p>
+    <p>actual SPI flash dump 90 seconds later:</p>
+    <pre class="dump"><code>Format Detected: SquashFS v4.0 (Little Endian) + ARM32 ELF Kernel (Unencrypted)
+Vulnerable Library: OpenSSL 1.0.2k (2017) — 14 Known CVEs Matched
+Backdoor Pattern: /etc/init.d/rcS spawns /usr/sbin/telnetd -l /bin/sh on boot
+Hardcoded Credentials: root:$1$xyz$89a... sitting in /etc/shadow.bak</code></pre>
+    <p>Every finding is reproducible on your own desk. If our tool flags a false positive, open an issue on GitHub and call us idiots—that's the entire point of open verification.</p>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">FAQ (Frequently Asked Schizo Questions)</h2>
+    <dl>
+      <dt>Q: Why is the domain called AutistAudit?</dt>
+      <dd>A: Because normal, well-adjusted people buy a smart device, plug it into their wall, and go outside. It takes a clinically abnormal level of pattern-recognition hyperfocus to spend Saturday night probing UART pads with sewing needles and writing pure-C11 binary parsers from scratch. Might as well own the diagnosis.</dd>
+      <dt>Q: What are your credentials? Where is your BSEE?</dt>
+      <dd>A: Zero corporate fluff, zero BSEE, 100% reproducible bench receipts. Built by the sole author behind BareBoard (<a href="https://www.bareboard.org">bareboard.org</a>) and <a href="https://github.com/JamesMarcusAnderson/Verum-Bespoke-Singularity">Verum-Bespoke-Singularity</a> (a pure-C11 GPU LLM inference engine and driver stack written from scratch). Either the code compiles and catches real bugs on your silicon or it doesn't.</dd>
+      <dt>Q: Does this replace BareBoard.org?</dt>
+      <dd>A: Never. BareBoard is and always will be a 100% free, non-commercial educational gift to the planet—nothing there is ever for sale. AutistAudit is the sharp end of the spear for zero-trust firmware and silicon verification.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>All trademarks and vendor datasheets belong to their respective liars. Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> (Free Forever). No cookies, no trackers, no vendor lock-in—just bare silicon and C11.</p>
+</footer>
+</body>
+</html>

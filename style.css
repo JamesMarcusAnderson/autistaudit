@@ -1,0 +1,152 @@
+/* AutistAudit.com — dark, hyper-minimal, terminal aesthetic.
+   No external fonts, no scripts, no trackers. System monospace only. */
+
+:root {
+  --bg: #0a0a0a;
+  --panel: #101010;
+  --text: #d6d6d6;
+  --muted: #8a8a8a;
+  --green: #33ff66;
+  --green-dim: #1f9e40;
+  --border: #262626;
+  --link: #7dff9e;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+.site-header,
+main,
+.site-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-header { padding-top: 56px; }
+
+.domain {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--text);
+}
+
+h1 .tagline {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  color: var(--green);
+  font-weight: 700;
+}
+
+h2::before { content: "## "; color: var(--green-dim); }
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.site-nav a { color: var(--muted); }
+.site-nav a:hover { color: var(--green); }
+
+main { padding-top: 32px; }
+
+section { margin-bottom: 56px; }
+
+p { margin: 0 0 16px; }
+
+ul { margin: 0 0 16px; padding-left: 22px; }
+li { margin-bottom: 14px; }
+li::marker { color: var(--green-dim); }
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--green); }
+a:visited { color: var(--link); }
+
+strong { color: #f0f0f0; }
+
+/* Greentext opener: the ">" is purely visual (CSS), the text stays verbatim. */
+.greentext {
+  color: var(--green);
+  border-left: 2px solid var(--green-dim);
+  padding-left: 16px;
+  margin-bottom: 56px;
+}
+.greentext p { margin: 0 0 4px; }
+.greentext p::before { content: "> "; color: var(--green-dim); }
+
+.standard {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 16px;
+  font-weight: 700;
+  color: #f0f0f0;
+}
+
+.dump {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #ff5f56;
+  margin: 0 0 16px;
+}
+.dump code { font-family: inherit; }
+
+dl { margin: 0; }
+dt {
+  margin: 24px 0 6px;
+  font-weight: 700;
+  color: #f0f0f0;
+}
+dt:first-child { margin-top: 0; }
+dd { margin: 0 0 0 0; }
+
+.site-footer {
+  padding-bottom: 56px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+.site-footer p { margin: 0; }
+
+@media (max-width: 560px) {
+  body { font-size: 15px; }
+  .site-header { padding-top: 36px; }
+  .domain { font-size: 1.3rem; }
+  h1 { font-size: 1.15rem; }
+  section { margin-bottom: 44px; }
+}
