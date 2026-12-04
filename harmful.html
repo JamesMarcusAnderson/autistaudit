@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Considered Harmful — AutistAudit.com</title>
+<meta name="description" content="Five things considered harmful: cloud subscriptions for your own house, smart locks that phone home, AI bloatware, rented point-of-sale systems, and phones you cannot open — plus the one-time fix for each. AutistAudit, Houston.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="harmful.css">
+<link rel="stylesheet" href="quotes.css">
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="services.html">
+<link rel="prefetch" href="intake.html">
+<link rel="prefetch" href="faq.html">
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="header-inner">
+    <p class="domain"><a href="index.html">AutistAudit.com</a></p>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="index.html">home</a>
+      <a href="services.html">services</a>
+      <a href="arsenal.html">arsenal</a>
+      <a href="sample-kill.html">sample-kill</a>
+      <a href="harmful.html" aria-current="page">harmful</a>
+      <a href="intake.html">intake</a>
+      <a href="faq.html">faq</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <p class="eyebrow">Considered Harmful</p>
+    <h1>Considered harmful.</h1>
+    <p class="lede">An encyclopedia — fine, a pamphlet — of things most people think are fine that are, on inspection, evil or plain stupid. The format is borrowed with respect from <a href="https://harmful.cat-v.org">harmful.cat-v.org</a>, who have been right about this sort of thing for a long time. Ours is shorter. Our list only covers the ways your own house charges you rent.</p>
+    <div class="cta-row">
+      <a href="#the-list">Read the list</a>
+      <a href="services.html">Skip to the fixes</a>
+    </div>
+  </div>
+
+  <nav class="contents" id="the-list" aria-label="The list">
+    <p>The list, so far:</p>
+    <ol>
+      <li><a href="#cloud-subscriptions">Cloud subscriptions for your own house considered harmful</a></li>
+      <li><a href="#locks-phone-home">Smart locks that phone home considered harmful</a></li>
+      <li><a href="#ai-bloatware">AI bloatware on a machine you own considered harmful</a></li>
+      <li><a href="#rented-pos">Renting your own point-of-sale system considered harmful</a></li>
+      <li><a href="#sealed-phone">A phone you cannot open considered harmful</a></li>
+    </ol>
+  </nav>
+
+  <section class="harm" id="cloud-subscriptions" aria-labelledby="cloud-subscriptions-heading">
+    <p class="eyebrow">Smart home</p>
+    <h2 id="cloud-subscriptions-heading">Cloud subscriptions for your own house considered harmful</h2>
+    <p>You bought the camera. You mounted the camera. Then the camera explained that seeing what it sees costs extra — monthly, forever — and that the footage of your own driveway would be kept in a data center in another state, behind a login you don't control, under terms nobody reads.</p>
+    <p>If your internet drops, the camera that was supposed to watch your house watches nothing. If the company's servers go away, it becomes a small plastic monument to a business model. <span class="verdict">A security camera that needs permission from the internet to show you your own porch is not a security camera. It's a subscription with a lens.</span></p>
+    <p>We know. We took one apart. Taking things apart is the whole problem with us.</p>
+    <p class="fix"><strong>The fix:</strong> wired PoE cameras recording to a drive in your own closet, detection running on a box in your own house, no account anywhere. <span class="price-line">Smart-Home &amp; Security Camera De-Clouding — $250–$800+ per house, depending on camera count.</span> <a class="more-link" href="services.html#decloud">De-clouding, in detail</a></p>
+  </section>
+
+  <section class="harm" id="locks-phone-home" aria-labelledby="locks-phone-home-heading">
+    <p class="eyebrow">Smart home</p>
+    <h2 id="locks-phone-home-heading">Smart locks that phone home considered harmful</h2>
+    <p>A lock has one job: open for you, stay shut for everyone else. A lock that checks in with a server farm before it will turn has two jobs, and the second one isn't yours.</p>
+    <p>Your garage door should open because you pressed the button — not because a subscription is current, an app still exists, and a data center is having a good day. Every remote server between you and your own front door is a new way to be locked out of your own house, and a new audience for the record of when you come and go. <span class="verdict">The door was fine. The door did not need a login.</span></p>
+    <p class="fix"><strong>The fix:</strong> openers, plugs, and switches running open local firmware (ratgdo for MyQ garage openers; Tasmota / ESPHome for the rest), run by Home Assistant on your own network — working when the internet doesn't. <span class="price-line">Smart-Home &amp; Security Camera De-Clouding — $250–$800+ per house, depending on camera count.</span> <a class="more-link" href="services.html#decloud">De-clouding, in detail</a></p>
+  </section>
+
+  <section class="harm" id="ai-bloatware" aria-labelledby="ai-bloatware-heading">
+    <p class="eyebrow">Computers</p>
+    <h2 id="ai-bloatware-heading">AI bloatware on a machine you own considered harmful</h2>
+    <p>Your laptop did not get slow. It got occupied. Somewhere between the telemetry, the forced account, and the AI features nobody ordered, your computer picked up a second job — reporting on you — and it does that job at full speed while yours waits.</p>
+    <p>Then, having been slowed down by its own landlord, the machine is declared obsolete by an arbitrary hardware checklist and you are invited to buy its replacement. <span class="verdict">The hardware was never the problem. The tenancy was.</span> We say this as people who read update changelogs for fun: nobody normal should have to know what we know about your laptop. That's rather the point of hiring us.</p>
+    <p class="fix"><strong>The fix:</strong> a clean install of Linux, your files back where they belong, local backups, nothing syncing anywhere you didn't choose. <span class="price-line">PC Liberation — Telemetry Wipe &amp; Linux Migration — $80–$150 per machine, plus parts.</span> <a class="more-link" href="services.html#pclib">PC liberation, in detail</a></p>
+  </section>
+
+  <section class="harm" id="rented-pos" aria-labelledby="rented-pos-heading">
+    <p class="eyebrow">Small business</p>
+    <h2 id="rented-pos-heading">Renting your own point-of-sale system considered harmful</h2>
+    <p>A cash register that stops working when a subscription lapses is not a cash register. It's a hostage situation with a card reader.</p>
+    <p>Independent restaurants, shops, and salons pay hundreds a month, forever, for the register, the files, and the back office — all of it living on somebody else's computer, all of it one missed payment or one vendor outage away from a very quiet lunch rush. You built the business. You own the building's lease, the ovens, the chairs. <span class="verdict">The one thing you rent is the machine that takes the money.</span></p>
+    <p class="fix"><strong>The fix:</strong> a local server you own outright — your files and systems on a box on your own shelf, documented and handed over with the passwords. <span class="price-line">Local Business No-SaaS Server &amp; POS Rescue — $400–$1,500 per install.</span> <a class="more-link" href="services.html#nosaas">No-SaaS rescue, in detail</a></p>
+  </section>
+
+  <section class="harm" id="sealed-phone" aria-labelledby="sealed-phone-heading">
+    <p class="eyebrow">Phones</p>
+    <h2 id="sealed-phone-heading">A phone you cannot open considered harmful</h2>
+    <p>You cannot open it. The battery is glued in, the screws are a proprietary shape, and the software is a landlord: it reports your location, habits, and contacts home all day, and you may not inspect it, repair it, or evict anyone.</p>
+    <p>A computer that goes everywhere you go, that you are not allowed to look inside, is not really your computer. <span class="verdict">It's a billboard with a camera, and it follows you.</span> We cannot unglue the industry. We can at least fire the landlord.</p>
+    <p class="fix"><strong>The fix:</strong> GrapheneOS — hardened, open-source, Google-free Android — flashed onto your own Pixel (6 or newer) and set up ready to use. No Google account required to make your own phone work. <span class="price-line">De-Googled Privacy Phones — $75–$100 to flash your Pixel.</span> <a class="more-link" href="services.html#phone">Privacy phones, in detail</a></p>
+  </section>
+
+  <p class="standard">Every entry above is the same entry: you paid for the thing, and then the thing kept charging. We fix that once, for a one-time fee.</p>
+
+  <p style="text-align: center;"><a class="button" href="intake.html">Book a job</a></p>
+
+  <nav class="sibling-nav" aria-label="Nearby pages">
+    <span>&lt;&lt; <a href="services.html">services</a></span>
+    <span><a href="faq.html">faq</a> &gt;&gt;</span>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
+  <p>Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> — free repair education, forever. The education is free; the house calls are how we eat.</p>
+  <p>No cookies. No trackers. One script — ours, first-party, rotating the quotes in the footer; it phones home to nobody. Which is more than we can say for your doorbell. If this site looks plain, that's the point. <a href="#top">[ top ]</a></p>
+  <p class="aside">muse: built by James (the hands) and me (the homework). He desolders the flash; I check the facts, keep the receipts, and admit it when the evidence says otherwise.</p>
+  <p class="statusbar">status: 0 cookies · 0 trackers · 1 script (ours, first-party) · built by james + muse</p>
+</footer>
+<script src="quotes.js" defer></script>
+</body>
+</html>

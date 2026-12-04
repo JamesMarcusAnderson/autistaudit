@@ -1,0 +1,25 @@
+/* AutistAudit.com — harmful.html only.
+   The "considered harmful" entries: same black, same type, but
+   left-aligned and denser than the marketing feature blocks —
+   a list of verdicts, not a brochure. Everything else (nav,
+   hero, contents box, buttons, footer) comes from style.css. */
+
+.harm {
+  text-align: left;
+  max-width: var(--narrow);
+  margin: 0 auto;
+  padding: 64px 0;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.harm h2 { font-size: 32px; }
+
+.harm p { color: var(--muted); }
+.harm p:last-child { margin-bottom: 0; }
+
+/* The quotable line in each entry. */
+.harm .verdict { color: var(--bright); font-weight: 600; }
+
+/* The service that fixes it, closing every entry. */
+.harm .fix { margin-top: 24px; }
+.harm .fix .price-line { display: inline; font-size: 17px; }
