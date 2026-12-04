@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intake — Book a Job — AutistAudit.com</title>
+<meta name="description" content="One form. No sales call, no account, no dashboard. Tell us what device is charging you rent and we reply with one fixed price and a date.">
+<link rel="stylesheet" href="style.css">
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="services.html">
+<link rel="prefetch" href="arsenal.html">
+<link rel="prefetch" href="faq.html">
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="header-inner">
+    <p class="domain"><a href="index.html">AutistAudit.com</a></p>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="index.html">home</a>
+      <a href="services.html">services</a>
+      <a href="arsenal.html">arsenal</a>
+      <a href="sample-kill.html">sample-kill</a>
+      <a href="intake.html" aria-current="page">intake</a>
+      <a href="faq.html">faq</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <p class="eyebrow">Intake</p>
+    <h1>Tell us what's charging you rent.</h1>
+    <p class="lede">One form. No sales call, no account, no dashboard, no "book a demo" calendar maze. We reply with one fixed, one-time price and a date. If we can't do the work, we say so.</p>
+  </div>
+
+  <section id="intake-form" aria-labelledby="intake-form-heading">
+    <h2 id="intake-form-heading" hidden>The Form</h2>
+    <!--
+      PHASE 1 (live now, no backend): this form posts to email.
+      The visitor's mail client opens with a structured subject and
+      body; nothing leaves the browser except through their own mail.
+      PHASE 2 (deploy swap): change the form tag to
+        <form class="intake-form" method="post"
+              action="https://intake.autistaudit.com/api/intake"
+              enctype="application/x-www-form-urlencoded">
+      and update the statusbar at the bottom of this page. The field
+      names below are the Worker's field names; the service checkbox
+      values were extended 2026-12-03 for the shop services (decloud,
+      pclib, nosaas, board, phone) alongside the original firmware
+      values (sbom, legacy, pmd, w3, other) — the Worker must accept
+      the new values before the Phase 2 swap. See site/INTEGRATION.md
+      in the intake project.
+    -->
+    <form class="intake-form" method="post" action="mailto:jamesmarcusanderson@protonmail.com?subject=AutistAudit%20intake%20request" enctype="text/plain">
+      <fieldset>
+        <legend>you</legend>
+        <label class="intake-field">
+          <span>contact name <span class="required" aria-hidden="true">*</span></span>
+          <input type="text" name="name" required maxlength="60" autocomplete="name">
+        </label>
+        <label class="intake-field">
+          <span>contact email — where we reply <span class="required" aria-hidden="true">*</span></span>
+          <input type="email" name="email" required maxlength="120" autocomplete="email">
+        </label>
+        <label class="intake-field">
+          <span>company / shop (business jobs only)</span>
+          <input type="text" name="company" maxlength="120" autocomplete="organization">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>what you need</legend>
+        <ul class="intake-checks">
+          <li><label><input type="checkbox" name="service" value="decloud"> Smart-home &amp; camera de-clouding <span class="price">— $250–$800+ per house</span></label></li>
+          <li><label><input type="checkbox" name="service" value="pclib"> PC liberation — telemetry wipe &amp; Linux migration <span class="price">— $80–$150 per machine</span></label></li>
+          <li><label><input type="checkbox" name="service" value="nosaas"> Local business server / no-SaaS install <span class="price">— $400–$1,500</span></label></li>
+          <li><label><input type="checkbox" name="service" value="board"> Component-level board repair <span class="price">— $75–$250 per board</span></label></li>
+          <li><label><input type="checkbox" name="service" value="phone"> De-Googled privacy phone — GrapheneOS flash <span class="price">— $75–$100</span></label></li>
+          <li><label><input type="checkbox" name="service" value="sbom"> Firmware verification — Verified SBOM + Divergence Report <span class="price">— $3,000–$8,000 fixed</span></label></li>
+          <li><label><input type="checkbox" name="service" value="other"> something else</label></li>
+        </ul>
+        <label class="intake-field">
+          <span>describe it — the device, what it's doing to you, what you want it to do instead <span class="required" aria-hidden="true">*</span></span>
+          <textarea name="description" required minlength="10" maxlength="4000" rows="6"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>the details (optional)</legend>
+        <label class="intake-field">
+          <span>device / system — model, chipset, firmware version, whatever you have</span>
+          <input type="text" name="device" maxlength="300" autocomplete="off">
+        </label>
+        <label class="intake-field">
+          <span>timeline — when do you need it done</span>
+          <input type="text" name="timeline" maxlength="120" autocomplete="off">
+        </label>
+        <label class="intake-field">
+          <span>budget range — a number, or "tell us what it costs"</span>
+          <input type="text" name="budget" maxlength="120" autocomplete="off">
+        </label>
+        <label class="intake-field">
+          <span>how you found us</span>
+          <input type="text" name="source" maxlength="120" autocomplete="off">
+        </label>
+      </fieldset>
+
+      <p class="intake-hp" aria-hidden="true"><label>Leave this blank
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </label></p>
+
+      <button class="intake-submit" type="submit">send intake request</button>
+    </form>
+    <p class="aside">muse: this form sends by email for now — your mail client opens and you hit send. when the intake worker goes live the same form posts straight to our queue and this note goes away. same fields, same privacy, no javascript either way.</p>
+  </section>
+
+  <section class="feature" id="what-happens" aria-labelledby="what-happens-heading">
+    <p class="eyebrow">What happens next</p>
+    <h2 id="what-happens-heading">A human reads it.</h2>
+    <ul class="detail">
+      <li><strong>We read it.</strong> A human, not an autoresponder. No ticket number.</li>
+      <li><strong>We reply within two business days</strong> with scope, one fixed one-time fee, and a date — or with the questions that decide the scope.</li>
+      <li><strong>By appointment in Houston.</strong> House calls and installs are scheduled; trade board repair runs on 24-hour turnaround.</li>
+      <li><strong>For firmware work, NDA first.</strong> Your firmware stays yours. We sign before you send anything sensitive — and never attach firmware to this form; the transfer comes after the reply.</li>
+      <li><strong>If we cannot do the work, we say so.</strong> No polite maybe, no six-week ghost.</li>
+    </ul>
+  </section>
+
+  <section class="feature" id="privacy" aria-labelledby="privacy-heading">
+    <p class="eyebrow">Privacy</p>
+    <h2 id="privacy-heading">Your request stays yours.</h2>
+    <p>Your request is private. It is never published, never listed, never shared, never sold. The contact email exists so we can reply to you and for nothing else. This page sets no cookies, runs no scripts, and phones home to nobody — we would hardly sell de-clouding with a cloudy form.</p>
+    <p>Right now the form goes out as an email from your own mail client. When the intake worker goes live, it goes to a private queue on our own infrastructure — same rule, same privacy, still no third party in the middle.</p>
+  </section>
+
+  <section class="feature" aria-labelledby="see-also-heading">
+    <p class="eyebrow">See also</p>
+    <h2 id="see-also-heading">Not sure which box to tick?</h2>
+    <p><a class="more-link" href="services.html">The six services, with prices</a></p>
+    <p><a class="more-link" href="sample-kill.html">Sample Kill — one public firmware audit, end to end</a></p>
+    <p><a class="more-link" href="faq.html">FAQ — the questions we actually get</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> — free repair education, forever. The education is free; the house calls are how we eat.</p>
+  <p>No cookies. No trackers. No javascript. This page is static — which is more than we can say for your doorbell. If this site looks plain, that's the point. <a href="#top">[ top ]</a></p>
+  <p class="aside">muse: built by James (the hands) and me (the homework). He desolders the flash; I check the facts, keep the receipts, and admit it when the evidence says otherwise.</p>
+  <p class="statusbar">status: 0 cookies · 0 trackers · 0 scripts · 100% static · intake by email for now — no backend yet · built by james + muse</p>
+</footer>
+</body>
+</html>
