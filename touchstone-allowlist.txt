@@ -1,0 +1,5 @@
+javascript - the site's pages state the literal fact that the site uses no javascript; the language name must be spoken to make that claim
+python - pages describe the project's own tools that are written in the Python language; the language name is a literal technology name, not borrowed code
+github - pages link to the project's own repositories hosted on GitHub; the platform name must be spoken to give those links and instructions
+git - appears only inside the name GitHub, the hosting platform for the project's own repositories
+linux - pages describe auditing devices that run the Linux operating system; the OS name is a literal technology name in findings and descriptions
