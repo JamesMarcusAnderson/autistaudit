@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sample Kill — AutistAudit.com</title>
+<title>Sample Kill #KILL-001 — OpenWrt 23.05.5 Firmware Audit — AutistAudit.com</title>
 <meta name="description" content="A structural shell, on purpose. Every kill posted here will be a real device on the bench or a real firmware image scanned with our own tools — measured and reproducible. Nothing posts until it is verified.">
 <link rel="stylesheet" href="style.css">
 <link rel="prefetch" href="services.html">
@@ -27,28 +27,34 @@
 </header>
 <main>
   <div class="hero">
-    <p class="eyebrow">Sample Kill</p>
-    <h1>The shell is empty on purpose.</h1>
-    <p class="lede">Every entry on this page will be a real device on our bench or a real firmware image scanned with our own open-source tools — measured, timed, and reproducible on your own desk. No invented kills, no borrowed screenshots, no numbers we did not produce ourselves.</p>
-    <p class="lede">The first entry lands when the first real job does. Until then, this page is a promise about format, not a claim about work.</p>
+    <p class="eyebrow">Sample Kill #KILL-001 — Firmware Audit</p>
+    <h1>OpenWrt 23.05.5, scanned in the open.</h1>
+    <p class="lede">A current, well-regarded open firmware image, scanned with our own FirmwareScope v1.0.0. Core scan: 8.44 seconds. Full run: 8.81 seconds. 23 known CVEs in the two components the binary alone can prove — including two rated 9.8. Every number below reproduces from the public artifacts.</p>
+    <p class="lede">Scanned 2026-12-02. Image: OpenWrt 23.05.5 x86-64 generic ext4 combined, downloaded from downloads.openwrt.org, SHA-256 verified against OpenWrt's own published sums before scanning.</p>
   </div>
 
-  <section class="feature" aria-labelledby="format-heading">
-    <p class="eyebrow">The format</p>
-    <h2 id="format-heading">What every kill will carry</h2>
-    <p><strong>ID and date.</strong> A sequential kill number and the day the work happened.</p>
-    <p><strong>Category.</strong> Board repair, de-clouding, PC liberation, or firmware audit.</p>
-    <p><strong>Initial state.</strong> The exact observed symptom, cloud lock, or vendor claim — quoted, not paraphrased.</p>
-    <p><strong>Bench measurements.</strong> Exact IC markings, rail voltages, thermal readings, scan times, and CVE counts from the actual run.</p>
-    <p><strong>Resolution.</strong> The exact component replaced, firmware flashed, or local setup deployed — and where the proof artifacts live, so anyone can re-run them.</p>
-    <p>If a number on this page cannot be reproduced by a stranger with the same tools, it does not go on this page.</p>
+  <section class="feature" aria-labelledby="verdict-heading">
+    <p class="eyebrow">The verdict</p>
+    <h2 id="verdict-heading">An honest vendor. A vulnerable image.</h2>
+    <p>OpenWrt declares 127 packages in its published manifest for this image, and the two components FirmwareScope can prove from the binary alone — BusyBox 1.36.1 and mbedTLS 2.28.9 — match their declared versions exactly. Nothing undeclared was found hiding in the image. Honest is not invulnerable: those two provable components carry 23 known CVEs — 3 critical, 6 high, 13 medium, 1 low.</p>
+    <p>The other 125 declared packages are invisible to a strings-and-banners scan — the kernel is compressed inside its partition and the daemons build their version banners at runtime. That is a coverage limit of the tool, stated plainly, not vendor deception. Closing that gap is what the paid audit does with filesystem extraction.</p>
   </section>
 
-  <section class="feature" aria-labelledby="meanwhile-heading">
-    <p class="eyebrow">Meanwhile</p>
-    <h2 id="meanwhile-heading">The tools are already public</h2>
-    <p>Our firmware scanner and its published sample audits are open source and reproducible today — the receipts habit starts there, not here.</p>
-    <p><a class="more-link" href="https://github.com/JamesMarcusAnderson">The tools, on GitHub</a></p>
+  <section class="feature" aria-labelledby="numbers-heading">
+    <p class="eyebrow">Bench measurements</p>
+    <h2 id="numbers-heading">The numbers, exactly as measured</h2>
+    <p><strong>Core scan time:</strong> 8.44 s &nbsp;·&nbsp; <strong>Full run:</strong> 8.81 s &nbsp;·&nbsp; <strong>CVEs matched:</strong> 23 (3 critical, 6 high, 13 medium, 1 low)</p>
+    <p><strong>Two rated 9.8:</strong> CVE-2022-48174 (BusyBox 1.36.1, stack overflow in ash) and CVE-2026-34877 (mbedTLS 2.28.9). A third, CVE-2026-34872 (mbedTLS), rates 9.1.</p>
+    <p><strong>Pattern findings:</strong> 14 — including a serial console in the kernel command line and a telnet applet string. Four private-key headers flagged by pattern are header constants inside a crypto library, not embedded keys; the report says so, because a finding we cannot stand behind does not ship as one.</p>
+    <p><strong>Divergence:</strong> declared 127, proven from binary 2, version mismatches 0, undeclared components found 0.</p>
+  </section>
+
+  <section class="feature" aria-labelledby="proof-heading">
+    <p class="eyebrow">Proof</p>
+    <h2 id="proof-heading">Reproduce it yourself</h2>
+    <p>The full audit report, the tool's HTML and JSON output, both SBOMs (CycloneDX and SPDX), the image manifest, and the SHA-256 sums are public. Download the same image from OpenWrt, run the same open-source tool, get the same numbers — or open an issue and call us idiots. That is the entire point of open verification.</p>
+    <p><a class="more-link" href="https://github.com/JamesMarcusAnderson/firmwarescope-samples">The artifacts — firmwarescope-samples, on GitHub</a></p>
+    <p><a class="more-link" href="services.html">Firmware verification, in detail</a></p>
     <p><a class="more-link" href="intake.html">Book a job</a></p>
   </section>
 </main>
