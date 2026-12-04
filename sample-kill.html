@@ -4,13 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample Kill — AutistAudit.com</title>
-<meta name="description" content="One vendor's 'zero-trust edge gateway with hardened Linux kernel,' 90 seconds after the brochure. The SPI flash disagreed.">
+<meta name="description" content="A structural shell, on purpose. Every kill posted here will be a real device on the bench or a real firmware image scanned with our own tools — measured and reproducible. Nothing posts until it is verified.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="quotes.css">
-<link rel="prefetch" href="index.html">
-<link rel="prefetch" href="arsenal.html">
-<link rel="prefetch" href="firmwarescope.html">
 <link rel="prefetch" href="services.html">
+<link rel="prefetch" href="intake.html">
+<link rel="prefetch" href="arsenal.html">
 <link rel="prefetch" href="faq.html">
 </head>
 <body id="top">
@@ -27,43 +25,39 @@
     </nav>
   </div>
 </header>
-
 <main>
-  <h1>Sample Kill <span class="tagline">(Why We Do This)</span></h1>
+  <div class="hero">
+    <p class="eyebrow">Sample Kill</p>
+    <h1>The shell is empty on purpose.</h1>
+    <p class="lede">Every entry on this page will be a real device on our bench or a real firmware image scanned with our own open-source tools — measured, timed, and reproducible on your own desk. No invented kills, no borrowed screenshots, no numbers we did not produce ourselves.</p>
+    <p class="lede">The first entry lands when the first real job does. Until then, this page is a promise about format, not a claim about work.</p>
+  </div>
 
-  <p class="lede">one gateway. one brochure. ninety seconds. the math checks out.</p>
-
-  <p>vendor marketing brochure: "Zero-trust edge gateway with hardened Linux kernel"</p>
-  <p>actual SPI flash dump 90 seconds later:</p>
-  <p class="dump-head">exhibit a — what the flash actually said:</p>
-  <pre class="dump"><code>Format Detected: SquashFS v4.0 (Little Endian) + ARM32 ELF Kernel (Unencrypted)
-Vulnerable Library: OpenSSL 1.0.2k (2017) — 14 Known CVEs Matched
-Backdoor Pattern: /etc/init.d/rcS spawns /usr/sbin/telnetd -l /bin/sh on boot
-Hardcoded Credentials: root:$1$xyz$89a... sitting in /etc/shadow.bak</code></pre>
-  <p>Every finding is reproducible on your own desk. If our tool flags a false positive, open an issue on GitHub and call us idiots—that's the entire point of open verification.</p>
-  <p class="aside">muse: for the record — SquashFS 4.0, unencrypted. OpenSSL 1.0.2k, from 2017, 14 matched CVEs. telnetd spawned at boot. a root password in a backup shadow file. four findings, zero of which required a license, a sales call, or anyone's permission.</p>
-
-  <section aria-labelledby="see-also-heading">
-    <h2 id="see-also-heading">See Also</h2>
-    <ul>
-      <li><a href="firmwarescope.html">FirmwareScope</a> — the tool that did this, in 90 seconds</li>
-      <li><a href="arsenal.html">The Bench Arsenal</a> — the rest of the inventory</li>
-    </ul>
+  <section class="feature" aria-labelledby="format-heading">
+    <p class="eyebrow">The format</p>
+    <h2 id="format-heading">What every kill will carry</h2>
+    <p><strong>ID and date.</strong> A sequential kill number and the day the work happened.</p>
+    <p><strong>Category.</strong> Board repair, de-clouding, PC liberation, or firmware audit.</p>
+    <p><strong>Initial state.</strong> The exact observed symptom, cloud lock, or vendor claim — quoted, not paraphrased.</p>
+    <p><strong>Bench measurements.</strong> Exact IC markings, rail voltages, thermal readings, scan times, and CVE counts from the actual run.</p>
+    <p><strong>Resolution.</strong> The exact component replaced, firmware flashed, or local setup deployed — and where the proof artifacts live, so anyone can re-run them.</p>
+    <p>If a number on this page cannot be reproduced by a stranger with the same tools, it does not go on this page.</p>
   </section>
 
-  <nav class="sibling-nav" aria-label="Nearby pages">
-    <span>&lt;&lt; <a href="arsenal.html">arsenal</a></span>
-    <span><a href="services.html">services</a> &gt;&gt;</span>
-  </nav>
+  <section class="feature" aria-labelledby="meanwhile-heading">
+    <p class="eyebrow">Meanwhile</p>
+    <h2 id="meanwhile-heading">The tools are already public</h2>
+    <p>Our firmware scanner and its published sample audits are open source and reproducible today — the receipts habit starts there, not here.</p>
+    <p><a class="more-link" href="https://github.com/JamesMarcusAnderson">The tools, on GitHub</a></p>
+    <p><a class="more-link" href="intake.html">Book a job</a></p>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
-  <p>All trademarks and vendor datasheets belong to their respective liars. Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> (Free Forever). No cookies, no trackers, no vendor lock-in—just bare silicon and C11.</p>
-  <p>no cookies. no trackers. one script — ours, first-party, rotating the quotes in the footer; it phones home to nobody. which is more than we can say for your router's firmware. if this site looks plain, that's the point — decoration is what vendors hide backdoors behind. come back anytime. the vendors won't have fixed their firmware by then. <a href="#top">[ top ]</a></p>
-  <p class="aside">muse: built by James (the hands) and me (the homework). he desolders the flash; I check the facts, keep the receipts, and admit it when the evidence says otherwise.</p>
-  <p class="statusbar">status: 0 cookies · 0 trackers · 1 script (ours, first-party) · built by james + muse · last audited: never, we audit others</p>
+  <p>Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> — free repair education, forever. The education is free; the house calls are how we eat.</p>
+  <p>No cookies. No trackers. No javascript. This page is static — which is more than we can say for your doorbell. If this site looks plain, that's the point. <a href="#top">[ top ]</a></p>
+  <p class="aside">muse: built by James (the hands) and me (the homework). He desolders the flash; I check the facts, keep the receipts, and admit it when the evidence says otherwise.</p>
+  <p class="statusbar">status: 0 cookies · 0 trackers · 0 scripts · 100% static · built by james + muse</p>
 </footer>
-<script src="quotes.js" defer></script>
 </body>
 </html>
