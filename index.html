@@ -3,108 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AutistAudit.com — Zero-Trust Hardware &amp; Firmware Verification</title>
-<meta name="description" content="Zero-Trust Hardware & Firmware Verification. Don't trust the vendor's datasheet, don't trust the black-box binary, and definitely don't trust us — verify the bare silicon yourself.">
+<title>AutistAudit.com — Own Your Hardware Again — Houston Right-to-Repair &amp; De-Clouding</title>
+<meta name="description" content="An independent Houston shop that strips subscriptions, cloud accounts, and AI bloat out of your devices and hands them back dumb, offline, and yours. One-time fees. Zero subscriptions. Zero cloud logins. Zero data harvesting.">
 <link rel="stylesheet" href="style.css">
-<link rel="prefetch" href="arsenal.html">
-<link rel="prefetch" href="sample-kill.html">
 <link rel="prefetch" href="services.html">
+<link rel="prefetch" href="intake.html">
+<link rel="prefetch" href="arsenal.html">
 <link rel="prefetch" href="faq.html">
 </head>
 <body id="top">
 <header class="site-header">
   <div class="header-inner">
-    <p class="domain"><a href="index.html">AutistAudit.com</a><span class="cursor" aria-hidden="true"></span></p>
-    <p class="crumb">// you are here: autistaudit.com / home — the whole pitch, one page, no javascript.</p>
+    <p class="domain"><a href="index.html">AutistAudit.com</a></p>
     <nav class="site-nav" aria-label="Sections">
-      <a href="index.html" aria-current="page" title="you are here, probably">home</a>
-      <a href="arsenal.html" title="four tools. zero enterprise bloat. one $4 microcontroller.">arsenal</a>
-      <a href="sample-kill.html" title="one (1) vendor, deceased.">sample-kill</a>
-      <a href="services.html" title="four services. one inbox. zero sales calls.">services</a>
-      <a href="faq.html" title="frequently asked schizo questions, answered.">faq</a>
+      <a href="index.html" aria-current="page">home</a>
+      <a href="services.html">services</a>
+      <a href="arsenal.html">arsenal</a>
+      <a href="sample-kill.html">sample-kill</a>
+      <a href="intake.html">intake</a>
+      <a href="faq.html">faq</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <h1>Zero-Trust Hardware &amp; Firmware Verification <span class="tagline">(Because Trusting Vendor Datasheets Is a Mental Illness)</span></h1>
+  <div class="hero">
+    <p class="eyebrow">AutistAudit — Houston, by appointment</p>
+    <h1>Own your hardware again.</h1>
+    <p class="lede">You bought the device. Then it started charging you rent. We strip the subscriptions, the cloud accounts, and the AI bloat out of your tech — and hand it back dumb, offline, and yours.</p>
+    <p class="lede">One-time fees. Zero subscriptions. Zero cloud logins. Zero data harvesting.</p>
+    <div class="cta-row">
+      <a href="services.html">See the services</a>
+      <a href="intake.html">Book a job</a>
+    </div>
+  </div>
 
-  <nav class="contents" aria-label="On this page">
-    <p>contents — everything on this page, in order. no surprises. surprises are for firmware updates.</p>
-    <ol>
-      <li><a href="#manifesto">The Manifesto</a></li>
-      <li><a href="#arsenal">The Bench Arsenal</a></li>
-      <li><a href="#sample-kill">Sample Kill</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ol>
-    <p class="aside">muse: the order is deliberate — approach, probe, present, listen, end. yes, it spells something. no, we are not explaining it.</p>
-  </nav>
-
-  <section class="greentext" aria-label="The opener">
-    <p>be me, staring at a 400-page vendor PDF claiming "military-grade encryption"</p>
-    <p>desolder the 8-pin SPI flash anyway because I have zero social life and severe trust issues</p>
-    <p>run strings firmware.bin | grep -i "admin"</p>
-    <p>hardcoded root password from 2014 and a busybox telnet daemon listening on 0.0.0.0</p>
-    <p>many such cases</p>
+  <section class="feature" aria-labelledby="decloud-heading">
+    <p class="eyebrow">Smart home</p>
+    <h2 id="decloud-heading">Your cameras. Your footage. Your house.</h2>
+    <p>Cloud cameras and smart locks charge you every month to watch your own home — and go blind the moment your internet drops. We replace them with wired PoE cameras recording to a drive in your own closet, and switches, plugs, and garage controllers running open firmware on your own network. No account. No monthly fee. Works when the internet doesn't.</p>
+    <p class="price-line">$250–$800+ per house</p>
+    <p><a class="more-link" href="services.html#decloud">De-clouding, in detail</a></p>
   </section>
 
-  <section id="manifesto" aria-labelledby="manifesto-heading">
-    <h2 id="manifesto-heading">The Manifesto</h2>
-    <p>Yes, we open-sourced the entire methodology so you don't have to take our word for anything—mostly because we wouldn't trust us either if we were you.</p>
-    <p>In corporate cybersecurity, "Zero Trust" is a $40,000 Gartner buzzword that means "buy our enterprise SaaS dashboard and pray." On our bench, it just means assuming every vendor datasheet is lying, every third-party firmware blob has a backdoor, and every "genuine" chip you bought off a broker is actually a sanded-down counterfeit ATMega from 2009.</p>
-    <p>Opening our methodology turns weaponized paranoia into something actually useful in two ways:</p>
-    <ul>
-      <li><strong>Transparent Methodology (Why you don't have to trust us):</strong> All of our teardown findings, BareBoard W³ bench protocols, and auditing tools (<a href="https://github.com/JamesMarcusAnderson/firmwarescope">FirmwareScope</a>, <a href="https://github.com/JamesMarcusAnderson/touchstone">Touchstone</a>) are completely open and reproducible. Don't take our findings on blind faith—grab a $4 Pico, clone the repo, and verify every measurement on your own bench while questioning our sanity.</li>
-      <li><strong>Hardware Zero-Trust (What our tools do to their silicon):</strong> Companies routinely ship products packed with black-box chips and pre-compiled firmware blobs from vendors they never audited. Our tools enforce zero trust directly on the physical hardware—probing raw buses, inspecting dies, and dissecting raw ELF/firmware binaries to prove there are no hidden telnet backdoors, counterfeit dies, or unpatched CVEs hiding under the solder mask.</li>
-    </ul>
-    <p class="standard">The Standard: Don't trust the vendor's datasheet, don't trust the black-box binary, and definitely don't trust us—verify the bare silicon yourself.</p>
+  <section class="feature" aria-labelledby="pclib-heading">
+    <p class="eyebrow">Computers</p>
+    <h2 id="pclib-heading">Your laptop isn't slow. It's rented.</h2>
+    <p>Perfectly good machines get declared obsolete by a checklist, then loaded with telemetry and AI features nobody asked for. We wipe the bloat, install clean Linux, set up local backups, and — for the price of a modest SSD — hand you back a computer that feels new and answers to you alone.</p>
+    <p class="price-line">$80–$150 per machine, plus parts</p>
+    <p><a class="more-link" href="services.html#pclib">PC liberation, in detail</a></p>
   </section>
 
-  <section id="arsenal" aria-labelledby="arsenal-heading">
-    <h2 id="arsenal-heading">The Bench Arsenal (Zero Enterprise Bloat)</h2>
-    <p>he thinks he needs a $15,000 Keysight scope to catch a vendor lying on I2C</p>
-    <p>Ngmi. Everything here runs on cheap silicon, pure C11, or Python:</p>
-    <ul>
-      <li><strong><a href="https://github.com/JamesMarcusAnderson/firmwarescope">FirmwareScope</a> (<a href="https://github.com/JamesMarcusAnderson/firmware-security-toolkit">firmware-security-toolkit</a>) — Binary Autopsy CLI:</strong> Parses raw firmware images and ELF sections, flags hardcoded credentials and vulnerability patterns, checks CVEs, and spits out CycloneDX/SPDX SBOMs plus HTML reports. Built so you can dissect a vendor's "hardened" blob in 90 seconds.</li>
-      <li><strong><a href="https://github.com/JamesMarcusAnderson/avionics-test-bench">Avionics Test Bench</a> (avionics-test-bench) — The $4 Pico Rig:</strong> An RP2040 hardware self-test harness for GPIO, I2C, SPI, ADC, and UART bus verification with structured JSON diagnostic dumps. Proves what the pins are actually doing instead of what the brochure claims.</li>
-      <li><strong><a href="https://github.com/JamesMarcusAnderson/touchstone">Touchstone</a> (touchstone) — Anti-Slop Code Auditor:</strong> A pure-C11 originality auditor that scores a codebase on real original work versus copy-pasted third-party vendor slop, duplicated boilerplate, and whether the docs actually match the code.</li>
-      <li><strong>SCADA &amp; RTOS Bus Sniffers (<a href="https://github.com/JamesMarcusAnderson/scada-protocol-analyzer">scada-protocol-analyzer</a> &amp; <a href="https://github.com/JamesMarcusAnderson/rtos-sensor-node">rtos-sensor-node</a>):</strong> Industrial Modbus TCP / CAN / OBD-II protocol decoding with CSV logging alongside deterministic FreeRTOS hardware watchdog and telemetry nodes.</li>
-    </ul>
-    <p>each tool has its own page, with the receipts: <a href="firmwarescope.html">firmwarescope</a> · <a href="avionics-test-bench.html">avionics-test-bench</a> · <a href="touchstone.html">touchstone</a> · <a href="scada-rtos.html">scada-rtos</a></p>
+  <section class="feature" aria-labelledby="nosaas-heading">
+    <p class="eyebrow">Small business</p>
+    <h2 id="nosaas-heading">Fire the subscriptions. Keep the files.</h2>
+    <p>Restaurants, shops, and clinics pay hundreds a month for file storage, point-of-sale, and phone systems that live on somebody else's computer. We build you a local server you own outright — your files, your network, your rules — with ad and telemetry blocking across the whole shop.</p>
+    <p class="price-line">$400–$1,500 per install</p>
+    <p><a class="more-link" href="services.html#nosaas">No-SaaS rescue, in detail</a></p>
   </section>
 
-  <section id="sample-kill" aria-labelledby="sample-kill-heading">
-    <h2 id="sample-kill-heading">Sample Kill (Why We Do This)</h2>
-    <p>vendor marketing brochure: "Zero-trust edge gateway with hardened Linux kernel"</p>
-    <p>actual SPI flash dump 90 seconds later:</p>
-    <p class="dump-head">exhibit a — what the flash actually said:</p>
-    <pre class="dump"><code>Format Detected: SquashFS v4.0 (Little Endian) + ARM32 ELF Kernel (Unencrypted)
-Vulnerable Library: OpenSSL 1.0.2k (2017) — 14 Known CVEs Matched
-Backdoor Pattern: /etc/init.d/rcS spawns /usr/sbin/telnetd -l /bin/sh on boot
-Hardcoded Credentials: root:$1$xyz$89a... sitting in /etc/shadow.bak</code></pre>
-    <p>Every finding is reproducible on your own desk. If our tool flags a false positive, open an issue on GitHub and call us idiots—that's the entire point of open verification.</p>
-    <p><a href="sample-kill.html">the full sample kill, on its own page &gt;&gt;</a></p>
+  <section class="feature" aria-labelledby="board-heading">
+    <p class="eyebrow">Board repair</p>
+    <h2 id="board-heading">A fifty-cent part is not a $1,200 board.</h2>
+    <p>Manufacturers call a control board "unrepairable" when one capacitor, MOSFET, or relay lets go. We diagnose at the component level — shorted rails, burned traces, corrupted EEPROMs — and fix the board you already own. Independent HVAC, appliance, and auto techs: we are your bench, with 24-hour turnaround.</p>
+    <p class="price-line">$75–$250 per board</p>
+    <p><a class="more-link" href="services.html#board">Board repair, in detail</a></p>
   </section>
 
-  <section id="faq" aria-labelledby="faq-heading">
-    <h2 id="faq-heading">FAQ (Frequently Asked Schizo Questions)</h2>
-    <dl>
-      <dt>Q: Why is the domain called AutistAudit?</dt>
-      <dd>A: Because normal, well-adjusted people buy a smart device, plug it into their wall, and go outside. It takes a clinically abnormal level of pattern-recognition hyperfocus to spend Saturday night probing UART pads with sewing needles and writing pure-C11 binary parsers from scratch. Might as well own the diagnosis.</dd>
-      <dt>Q: What are your credentials? Where is your BSEE?</dt>
-      <dd>A: Zero corporate fluff, zero BSEE, 100% reproducible bench receipts. Built by the sole author behind BareBoard (<a href="https://www.bareboard.org">bareboard.org</a>) and <a href="https://github.com/JamesMarcusAnderson/Verum-Bespoke-Singularity">Verum-Bespoke-Singularity</a> (a pure-C11 GPU LLM inference engine and driver stack written from scratch). Either the code compiles and catches real bugs on your silicon or it doesn't.</dd>
-      <dt>Q: Does this replace BareBoard.org?</dt>
-      <dd>A: Never. BareBoard is and always will be a 100% free, non-commercial educational gift to the planet—nothing there is ever for sale. AutistAudit is the sharp end of the spear for zero-trust firmware and silicon verification.</dd>
-    </dl>
-    <p><a href="faq.html">the full faq, on its own page &gt;&gt;</a></p>
+  <section class="feature" aria-labelledby="phone-heading">
+    <p class="eyebrow">Phones</p>
+    <h2 id="phone-heading">A phone that works for you. Only you.</h2>
+    <p>Your phone reports home constantly. We flash GrapheneOS — hardened, open, Google-free Android — onto your Pixel, and set it up so it stays that way. No account harvesting your pocket all day.</p>
+    <p class="price-line">$75–$100 per flash</p>
+    <p><a class="more-link" href="services.html#phone">Privacy phones, in detail</a></p>
+  </section>
+
+  <section class="feature" aria-labelledby="firmware-heading">
+    <p class="eyebrow">For builders and manufacturers</p>
+    <h2 id="firmware-heading">We also audit firmware.</h2>
+    <p>The bench that de-clouds houses started by dissecting firmware for a living. Our tools are open source, our public audits are reproducible on your own desk, and the verification work continues: binary-derived SBOMs checked against what vendors claim, divergence reported line by line.</p>
+    <p class="price-line">Verified SBOM + Divergence Report — $3,000–$8,000 fixed</p>
+    <p><a class="more-link" href="services.html#firmware-verification">Firmware verification</a> &nbsp; <a class="more-link" href="sample-kill.html">See a public audit</a></p>
+  </section>
+
+  <p class="standard">The rule is simple: if it needs a monthly payment, a cloud account, or a permission slip from a server farm to keep working — it isn't yours. We make it yours.</p>
+
+  <section class="feature" aria-labelledby="how-heading">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-heading">By appointment. Priced before we start.</h2>
+    <p>Tell us what the device is and what it's doing to you. We reply with one fixed, one-time price and a date. When the work is done, everything — passwords, keys, configs — is handed over to you. Nothing we install phones home. Not to them. Not to us.</p>
+    <p><a class="button" href="intake.html">Book a job</a></p>
+    <p>or write to us directly: <a href="mailto:jamesmarcusanderson@protonmail.com">jamesmarcusanderson@protonmail.com</a></p>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p>All trademarks and vendor datasheets belong to their respective liars. Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> (Free Forever). No cookies, no trackers, no vendor lock-in—just bare silicon and C11.</p>
-  <p>no cookies. no trackers. no javascript. this page is static, which is more than we can say for your router's firmware. if this site looks plain, that's the point — decoration is what vendors hide backdoors behind. come back anytime. the vendors won't have fixed their firmware by then. <a href="#top">[ top ]</a></p>
-  <p class="aside">muse: built by James (the hands) and me (the homework). he desolders the flash; I check the facts, keep the receipts, and admit it when the evidence says otherwise.</p>
-  <p class="statusbar">status: 0 cookies · 0 trackers · 0 scripts · 100% static · built by james + muse · last audited: never, we audit others</p>
+  <p>Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> — free repair education, forever. The education is free; the house calls are how we eat.</p>
+  <p>No cookies. No trackers. No javascript. This page is static — which is more than we can say for your doorbell. If this site looks plain, that's the point. <a href="#top">[ top ]</a></p>
+  <p class="aside">muse: built by James (the hands) and me (the homework). He desolders the flash; I check the facts, keep the receipts, and admit it when the evidence says otherwise.</p>
+  <p class="statusbar">status: 0 cookies · 0 trackers · 0 scripts · 100% static · built by james + muse</p>
 </footer>
 </body>
 </html>

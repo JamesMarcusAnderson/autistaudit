@@ -3,140 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Services — Paid Firmware &amp; Hardware Verification — AutistAudit.com</title>
-<meta name="description" content="Four services. One inbox. Zero sales calls. Independent firmware and hardware verification — one fixed price, three priced after scoping.">
+<title>Services — De-Clouding, Board Repair, Firmware Verification — AutistAudit.com</title>
+<meta name="description" content="Six services, one inbox, zero subscriptions. Smart-home de-clouding, PC liberation, no-SaaS business servers, component-level board repair, privacy phones, and firmware verification. Houston, by appointment.">
 <link rel="stylesheet" href="style.css">
 <link rel="prefetch" href="index.html">
+<link rel="prefetch" href="intake.html">
 <link rel="prefetch" href="arsenal.html">
-<link rel="prefetch" href="sample-kill.html">
 <link rel="prefetch" href="faq.html">
 </head>
 <body id="top">
 <header class="site-header">
   <div class="header-inner">
-    <p class="domain"><a href="index.html">AutistAudit.com</a><span class="cursor" aria-hidden="true"></span></p>
-    <p class="crumb">// you are here: autistaudit.com / services — four services. one inbox. zero sales calls.</p>
+    <p class="domain"><a href="index.html">AutistAudit.com</a></p>
     <nav class="site-nav" aria-label="Sections">
-      <a href="index.html" title="you are here, probably">home</a>
-      <a href="arsenal.html" title="four tools. zero enterprise bloat. one $4 microcontroller.">arsenal</a>
-      <a href="sample-kill.html" title="one (1) vendor, deceased.">sample-kill</a>
-      <a href="services.html" aria-current="page" title="four services. one inbox. zero sales calls.">services</a>
-      <a href="faq.html" title="frequently asked schizo questions, answered.">faq</a>
+      <a href="index.html">home</a>
+      <a href="services.html" aria-current="page">services</a>
+      <a href="arsenal.html">arsenal</a>
+      <a href="sample-kill.html">sample-kill</a>
+      <a href="intake.html">intake</a>
+      <a href="faq.html">faq</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <h1>Services <span class="tagline">(Pay Us To Prove It)</span></h1>
+  <div class="hero">
+    <p class="eyebrow">Services</p>
+    <h1>Pay once. Own it forever.</h1>
+    <p class="lede">Six services. Every price is a one-time fee, quoted in full before work starts. Nothing we install ever bills you again.</p>
+    <div class="cta-row">
+      <a href="intake.html">Book a job</a>
+      <a href="#firmware-verification">Firmware verification</a>
+    </div>
+  </div>
 
-  <p class="lede">the tools are open. run them yourself — that is the point. or pay us to run them on your firmware and hand you the report. same tools, same receipts, zero of your weekends.</p>
-
-  <table class="catalog">
-    <caption>four services. one fixed price, three priced after scoping. no hourly meter.</caption>
-    <thead>
-      <tr><th scope="col">service</th><th scope="col">what you get</th><th scope="col">turnaround</th><th scope="col">price</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a href="#verified-sbom">Verified SBOM + Divergence Report</a></td>
-        <td>binary-derived SBOM vs vendor-declared, reachability-filtered vuln list, CycloneDX/SPDX</td>
-        <td>1–2 weeks</td>
-        <td>$3,000–$8,000 fixed</td>
-      </tr>
-      <tr>
-        <td><a href="#legacy-firmware">Legacy Firmware Assurance Report</a></td>
-        <td>what the device actually runs, every reachable vulnerability, hardcoded secrets, isolation / migration plan</td>
-        <td>2–3 weeks</td>
-        <td>price on application</td>
-      </tr>
-      <tr>
-        <td><a href="#pmd-firmware">PMD / Mobility Firmware Verification</a></td>
-        <td>bus capture, protocol analysis, firmware extraction, takeover proof on a bench unit, remediation guidance, verified SBOM</td>
-        <td>after scoping</td>
-        <td>price on application</td>
-      </tr>
-      <tr>
-        <td><a href="#w3-verified">W³ Verified Provenance Audit</a></td>
-        <td>independent proof your boards, debug interfaces, and firmware contain zero hidden backdoors or counterfeit silicon</td>
-        <td>after scoping</td>
-        <td>price on application</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <p class="aside">muse: one price is fixed ($3,000–$8,000 for the SBOM verification) because that work is scoped and repeatable. the other three are priced after scoping because no two firmware blobs are identical, and anyone who quotes you a flat rate sight-unseen is selling you a scanner report.</p>
-
-  <section id="verified-sbom" aria-labelledby="verified-sbom-heading">
-    <h2 id="verified-sbom-heading">Verified SBOM + Divergence Report</h2>
-    <p>a vendor's SBOM is a self-attestation. Binarly's November 2026 analysis found vendor SBOMs diverge 30–50% from what is actually in the shipped binary — statically linked libraries, vendored code, fourth-party dependencies the vendor never tracked. the EU Cyber Resilience Act's full application (December 11, 2027) is built to reject self-attestation.</p>
-    <p>we take the firmware image — no source code, no build access, no vendor cooperation — derive the true component inventory from the binary, and compare it against the declared SBOM line by line. what you get: the divergence report (what is missing, what is extra, what is the wrong version), a reachability-filtered vulnerability inventory (what is actually exploitable in this build, not a raw CVE dump), and a machine-readable verified SBOM in CycloneDX/SPDX. retest of the fixed build is included. mapped to EU CRA Annex I, FDA §524B, and NIST IR 8259.</p>
-    <p><strong>$3,000–$8,000 fixed fee after scoping, 1–2 weeks.</strong></p>
-  </section>
-
-  <section id="legacy-firmware" aria-labelledby="legacy-firmware-heading">
-    <h2 id="legacy-firmware-heading">Legacy Firmware Assurance Report</h2>
-    <p>millions of devices in the field have no vendor anymore — or a vendor that stopped patching. the device still has to keep working, and somebody still has to answer for what it runs. we read the binary, document what it actually does, and prove the behavior: binary-derived SBOM, vulnerability inventory with reachability, every hardcoded credential and secret, the update mechanism's real security, and a prioritized plan — isolate, mitigate, or replace.</p>
-    <p>patching monolithic firmware is a second phase, only after the audit, only with a test harness proving nothing regressed. <strong>2–3 weeks, price on application.</strong></p>
-  </section>
-
-  <section id="pmd-firmware" aria-labelledby="pmd-firmware-heading">
-    <h2 id="pmd-firmware-heading">PMD / Mobility Firmware Verification</h2>
-    <p>power wheelchairs are FDA-regulated medical devices with unencrypted CAN buses, weak XOR authentication, and unsigned firmware. the R-Net protocol was reverse-engineered at DEF CON 2016 and open-sourced in 2026: no encryption on any CAN traffic, challenge values ignored, no firmware signing. a $100 CAN board can take over a chair. bluetooth-connected chairs are FDA §524B cyber devices — they need SBOMs and vulnerability plans, and their manufacturers have no firmware-security practice.</p>
-    <p>the audit: bus capture, protocol analysis, firmware extraction, vulnerability inventory, takeover proof-of-concept on a bench unit (never on a person's chair), remediation guidance, and a verified SBOM for the §524B submission. nobody else on earth sells this. there is a reason for that, and the reason is not that the chairs are secure. <strong>price on application.</strong></p>
-  </section>
-
-  <section id="w3-verified" aria-labelledby="w3-verified-heading">
-    <h2 id="w3-verified-heading">W³ Verified Provenance Audit</h2>
-    <p>who watches the watchmen? we audited the bench instruments themselves — 28 instruments documented on <a href="https://www.bareboard.org">BareBoard.org</a> (21 full examinations, 7 summarized) — exposing where a closed FPGA bitstream or a telnet backdoor on a scope breaks the chain of custody. the W³ Verified audit applies the same discipline to your hardware: independent proof that your boards, debug interfaces, and firmware contain zero hidden backdoors or counterfeit silicon.</p>
-    <p><strong>price on application.</strong></p>
-  </section>
-
-  <section aria-labelledby="how-heading">
-    <h2 id="how-heading">How An Engagement Works</h2>
-    <ul>
-      <li><strong>NDA first.</strong> your firmware stays yours.</li>
-      <li><strong>Fixed fee after scoping.</strong> no hourly meter running in the dark.</li>
-      <li><strong>Every finding cites the exact offset, string, symbol, or bus frame.</strong> the report is reproducible on your own bench.</li>
-      <li><strong>Retest included.</strong> the fixed build gets re-verified, and the verified SBOM is updated. a service, not a scan.</li>
-      <li><strong>Named standards, not vibes.</strong> every deliverable maps to a real requirement: CRA Annex I, FDA §524B, NIST IR 8259, ISO/SAE 21434, IEC 62443.</li>
+  <section class="feature" id="decloud" aria-labelledby="decloud-heading">
+    <p class="eyebrow">Smart home</p>
+    <h2 id="decloud-heading">Smart-Home &amp; Security Camera De-Clouding</h2>
+    <p>Subscription cameras and cloud locks charge you monthly to view your own video or open your own garage — and stop working when the Wi-Fi or their servers go down. We take the cloud out.</p>
+    <p class="price-line">$250–$800+ per house, depending on camera count</p>
+    <ul class="detail">
+      <li>PoE IP cameras wired into a local NVR, or a small PC running Frigate with on-device detection — footage records to a drive in your house, not a data center.</li>
+      <li>Smart plugs, switches, and garage controllers flashed with open-source local firmware (Tasmota / ESPHome; ratgdo for Chamberlain/LiftMaster MyQ openers), run by Home Assistant on your own network.</li>
+      <li>Everything keeps working when the internet goes out. No accounts, no subscriptions, no footage leaving your walls.</li>
     </ul>
   </section>
 
-  <section aria-labelledby="limits-heading">
-    <h2 id="limits-heading">What We Cannot Do</h2>
-    <ul>
-      <li><strong>We are not a certification body.</strong> we cannot issue CE marks, FDA clearances, or Cyber Trust Mark labels. the deliverable is evidence <em>for</em> a conformity assessment, not the assessment itself.</li>
-      <li><strong>We do not promise regulatory outcomes.</strong> the report is evidence. the regulator decides.</li>
-      <li><strong>X-ray and decapsulation need lab partners.</strong> we sell the firmware + electrical layer and partner the physical layer.</li>
-      <li><strong>Safety-critical retrofits wait for the audit.</strong> patching firmware on a device that moves a person happens only after the audit, only with a test harness, only on a bench unit.</li>
+  <section class="feature" id="pclib" aria-labelledby="pclib-heading">
+    <p class="eyebrow">Computers</p>
+    <h2 id="pclib-heading">PC Liberation — Telemetry Wipe &amp; Linux Migration</h2>
+    <p>Machines four to seven years old are not slow — they are buried under telemetry, forced accounts, and AI features nobody ordered, then declared obsolete by an arbitrary hardware checklist. We set them free.</p>
+    <p class="price-line">$80–$150 per machine, plus parts</p>
+    <ul class="detail">
+      <li>Clean install of Linux Mint, Debian, or Ubuntu LTS — or properly licensed Windows where a business application truly requires it. LibreOffice, browser tracking protection, and local backups set up before we leave.</li>
+      <li>Optional revival hardware: an SSD and RAM upgrade (typically $30–$50 in parts) makes a "dead" laptop feel faster than the new machine you were about to buy.</li>
+      <li>Your files come back to your machine. Nothing syncs anywhere you didn't choose.</li>
     </ul>
   </section>
 
-  <section aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Contact</h2>
-    <p>one inbox. no sales call, no dashboard, no account manager. send the firmware image, or a description of the device: <a href="mailto:jamesmarcusanderson@protonmail.com">jamesmarcusanderson@protonmail.com</a>. we reply with scope, fee, and a date. if we cannot do the work, we say so.</p>
-  </section>
-
-  <section aria-labelledby="see-also-heading">
-    <h2 id="see-also-heading">See Also</h2>
-    <ul>
-      <li><a href="arsenal.html">The Bench Arsenal</a> — the tools the services run on, all open</li>
-      <li><a href="firmwarescope.html">FirmwareScope</a> — the binary autopsy CLI behind the SBOM verification</li>
-      <li><a href="sample-kill.html">Sample Kill</a> — one public audit, end to end, so you can judge the method before you pay for it</li>
+  <section class="feature" id="nosaas" aria-labelledby="nosaas-heading">
+    <p class="eyebrow">Small business</p>
+    <h2 id="nosaas-heading">Local Business No-SaaS Server &amp; POS Rescue</h2>
+    <p>Independent restaurants, auto shops, salons, and warehouses pay $200–$500 a month, forever, for file storage and systems that stop working when a subscription lapses or a vendor's server hiccups. Own the box instead.</p>
+    <p class="price-line">$400–$1,500 per install</p>
+    <ul class="detail">
+      <li>A local NAS built on solid used enterprise hardware, running TrueNAS or Unraid — your own Dropbox-equivalent on your own shelf, with zero monthly fees.</li>
+      <li>Pi-hole / OPNsense firewall setup: corporate telemetry, ads, and malware blocked across the whole shop network.</li>
+      <li>Everything documented and handed over — admin passwords, configs, and a plain-English map of your own system.</li>
     </ul>
   </section>
 
-  <nav class="sibling-nav" aria-label="Nearby pages">
-    <span>&lt;&lt; <a href="sample-kill.html">sample-kill</a></span>
-    <span><a href="faq.html">faq</a> &gt;&gt;</span>
-  </nav>
+  <section class="feature" id="board" aria-labelledby="board-heading">
+    <p class="eyebrow">Board repair</p>
+    <h2 id="board-heading">Component-Level Board Repair</h2>
+    <p>The manufacturer says the control board is "unrepairable" and a replacement is $600–$1,200 — if it isn't backordered for three weeks. Usually the board disagrees: one blown capacitor, MOSFET, relay, or voltage regulator; one burned trace; one corrupted EEPROM.</p>
+    <p class="price-line">$75–$250 per board</p>
+    <ul class="detail">
+      <li>Diagnosis with multimeter, bench supply, and hot-air rework: shorted rails found, failed components replaced, broken traces repaired, EEPROMs re-flashed.</li>
+      <li>Appliances, HVAC controls, e-bikes, and electronics the manufacturer told you to throw away.</li>
+      <li><strong>For independent HVAC, appliance, and auto techs:</strong> you pull the board, we fix it, 24-hour turnaround. Your customer gets their machine back instead of a three-week wait on OEM parts.</li>
+    </ul>
+  </section>
+
+  <section class="feature" id="phone" aria-labelledby="phone-heading">
+    <p class="eyebrow">Phones</p>
+    <h2 id="phone-heading">De-Googled Privacy Phones</h2>
+    <p>A stock phone reports your location, habits, and contacts to companies you've never met, all day, every day. GrapheneOS is hardened, open-source Android with no Google services baked in — and it runs on the Pixel you may already own.</p>
+    <p class="price-line">$75–$100 to flash your Pixel</p>
+    <ul class="detail">
+      <li>Bring your own Pixel (6 or newer): bootloader unlocked, GrapheneOS flashed, and the phone set up ready to use.</li>
+      <li>No Google account required to make your own phone work. Your data stays on your device.</li>
+    </ul>
+  </section>
+
+  <section class="feature" id="firmware-verification" aria-labelledby="firmware-heading">
+    <p class="eyebrow">For builders and manufacturers</p>
+    <h2 id="firmware-heading">Firmware Verification</h2>
+    <p>The original bench work, still on offer. A vendor's SBOM is a self-attestation, and self-attestations diverge from what is actually in the shipped binary — statically linked libraries, vendored code, dependencies the vendor never tracked. The EU Cyber Resilience Act's full application (December 11, 2027) is built to reject self-attestation, and FDA §524B already requires the real inventory for cyber devices.</p>
+    <p class="price-line">Verified SBOM + Divergence Report — $3,000–$8,000 fixed, 1–2 weeks, retest included</p>
+    <ul class="detail">
+      <li>We take the firmware image — no source code, no build access, no vendor cooperation — derive the true component inventory from the binary, and compare it against the declared SBOM line by line: what's missing, what's extra, what's the wrong version.</li>
+      <li>Deliverables: the divergence report, a reachability-filtered vulnerability inventory, and a machine-readable verified SBOM in CycloneDX/SPDX, mapped to EU CRA Annex I, FDA §524B, and NIST IR 8259.</li>
+      <li>Also available, priced after scoping: Legacy Firmware Assurance (what abandoned devices actually run, and the plan to isolate or replace them), PMD / Mobility Firmware Verification (bench-unit proof only, never on a person's chair), and W³ Verified Provenance Audits.</li>
+      <li>Honest framing: we are not a certification body. The deliverable is evidence for a conformity assessment, not the assessment itself — and every finding cites the exact offset, string, or bus frame, reproducible on your own bench.</li>
+    </ul>
+  </section>
+
+  <section class="feature" aria-labelledby="how-heading">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-heading">One inbox. One price. No meter running.</h2>
+    <ul class="detail">
+      <li><strong>Reach out.</strong> Use the <a href="intake.html">intake form</a> or email <a href="mailto:jamesmarcusanderson@protonmail.com">jamesmarcusanderson@protonmail.com</a>. Describe the device and the problem in plain words.</li>
+      <li><strong>Fixed price before work.</strong> We reply with scope, one one-time fee, and a date. No hourly billing, no surprises, no sales call.</li>
+      <li><strong>By appointment in Houston.</strong> House calls and shop installs are scheduled; board repair runs on 24-hour turnaround for trade partners.</li>
+      <li><strong>You keep everything.</strong> Passwords, keys, configs, and documentation are handed over. If we can't do the work, we say so.</li>
+    </ul>
+    <p><a class="button" href="intake.html">Book a job</a></p>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <p>All trademarks and vendor datasheets belong to their respective liars. Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> (Free Forever). No cookies, no trackers, no vendor lock-in—just bare silicon and C11.</p>
-  <p>no cookies. no trackers. no javascript. this page is static, which is more than we can say for your router's firmware. if this site looks plain, that's the point — decoration is what vendors hide backdoors behind. come back anytime. the vendors won't have fixed their firmware by then. <a href="#top">[ top ]</a></p>
-  <p class="aside">muse: built by James (the hands) and me (the homework). he desolders the flash; I check the facts, keep the receipts, and admit it when the evidence says otherwise.</p>
-  <p class="statusbar">status: 0 cookies · 0 trackers · 0 scripts · 100% static · built by james + muse · last audited: never, we audit others</p>
+  <p>Bench methodology grounded in <a href="https://www.bareboard.org">BareBoard.org</a> — free repair education, forever. The education is free; the house calls are how we eat.</p>
+  <p>No cookies. No trackers. No javascript. This page is static — which is more than we can say for your doorbell. If this site looks plain, that's the point. <a href="#top">[ top ]</a></p>
+  <p class="aside">muse: built by James (the hands) and me (the homework). He desolders the flash; I check the facts, keep the receipts, and admit it when the evidence says otherwise.</p>
+  <p class="statusbar">status: 0 cookies · 0 trackers · 0 scripts · 100% static · built by james + muse</p>
 </footer>
 </body>
 </html>
