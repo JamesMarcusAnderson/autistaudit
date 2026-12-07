@@ -46,7 +46,7 @@ The original bench work, still on offer: independent binary-derived SBOM verific
 - Time: 1–2 weeks
 - Retest included
 
-Proof, not promises: the public OpenWrt 23.05.5 audit (the Sample Kill) found **23 CVEs — 3 critical, 6 high, 13 medium, 1 low**. Scan time: **8.44 s core**. The write-up lives on autistaudit.com.
+Proof, not promises: the public OpenWrt 23.05.5 audit (the Sample Kill) found **23 CVEs — 3 critical, 6 high, 13 medium, 1 low**. The write-up lives on autistaudit.com.
 
 ## Contact
 
