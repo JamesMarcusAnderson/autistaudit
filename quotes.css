@@ -1,6 +1,6 @@
 /* AutistAudit epigraph — one quiet quotation in the footer of every
    page. Written for autistaudit.com, in the site's design language:
-   off-white at half strength on black, italic serif against the
+   black at half strength on white, italic serif against the
    footer's sans, a fixed-height slot so nothing on the page ever
    shifts, and a fade instead of a swap. No JavaScript means an
    empty slot and a page that reads exactly as it did before. */
@@ -33,7 +33,7 @@
   font-size: 17px;
   line-height: 1.45;
   letter-spacing: 0;
-  color: rgba(245, 245, 247, 0.55);
+  color: rgba(29, 29, 31, 0.62);
 }
 
 .epigraph-text::before {
@@ -51,7 +51,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-variant: small-caps;
-  color: rgba(245, 245, 247, 0.42);
+  color: rgba(29, 29, 31, 0.45);
 }
 
 .epigraph-by::before {

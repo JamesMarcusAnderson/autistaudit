@@ -1,28 +1,30 @@
-/* AutistAudit.com — rebuilt 2026-12-03.
-   Design language: apple.com, inverted. Black background, white type,
-   huge headlines, generous spacing, one restrained sticky nav.
+/* AutistAudit.com — unified 2026-12-08.
+   One brand, one aesthetic: the bareboard.org language. White
+   background, black type, hyper-minimal, nothing on the page that
+   wastes the reader's finite time. The customer experience is the
+   only criterion; everything here works backwards from the reader.
    No external fonts, no trackers, no cookies. One first-party script
    (quotes.js, the footer epigraphs) — written here, and it phones
    home to nobody.
-   System font stack only — the same stack apple.com falls back to.
-   One sheet for every page, including the legacy arsenal pages. */
+   System font stack only. One sheet for every page. */
 
 :root {
-  --bg: #000;
-  --panel: #161617;
-  --panel-2: #1d1d1f;
-  --text: #f5f5f7;
-  --bright: #fff;
-  --muted: #a1a1a6;
-  --dim: #86868b;
-  --faint: #6e6e73;
-  --accent: #2997ff;
-  --accent-strong: #0071e3;
-  --red: #ff6961;
-  --hairline: #424245;
-  --hairline-soft: #2c2c2e;
+  --bg: #fbfbfc;
+  --panel: #f5f5f7;
+  --panel-2: #ffffff;
+  --text: #1d1d1f;
+  --bright: #000;
+  --muted: #515154;
+  --dim: #6e6e73;
+  --faint: #aeaeb2;
+  --accent: #0066cc;
+  --accent-strong: #0066cc;
+  --red: #c41e1e;
+  --hairline: rgba(0, 0, 0, 0.16);
+  --hairline-soft: #e8e8ea;
   --max: 980px;
   --narrow: 692px;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -41,7 +43,7 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-::selection { background: var(--accent-strong); color: #fff; }
+::selection { background: rgba(0, 102, 204, 0.14); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
@@ -63,9 +65,10 @@ li::marker { color: var(--faint); }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(22, 22, 23, .8);
+  background: rgba(251, 251, 252, .82);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--hairline-soft);
 }
 
 .header-inner {
@@ -82,7 +85,7 @@ li::marker { color: var(--faint); }
 .domain {
   margin: 0;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1;
   white-space: nowrap;
@@ -103,9 +106,9 @@ li::marker { color: var(--faint); }
   letter-spacing: -0.01em;
 }
 
-.site-nav a { color: var(--text); opacity: .8; text-decoration: none; }
+.site-nav a { color: var(--text); opacity: .72; text-decoration: none; }
 .site-nav a:hover { opacity: 1; text-decoration: none; }
-.site-nav a[aria-current="page"] { opacity: 1; color: var(--bright); }
+.site-nav a[aria-current="page"] { opacity: 1; color: var(--bright); font-weight: 600; }
 
 /* ---------- layout ---------- */
 
@@ -241,7 +244,7 @@ h1, h2 { text-wrap: balance; }
   font-family: inherit;
 }
 
-.button:hover { background: #0077ed; text-decoration: none; }
+.button:hover { background: #004a99; text-decoration: none; }
 .button:visited { color: #fff; }
 .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -411,7 +414,7 @@ tbody tr:hover td { background: transparent; }
   text-align: center;
 }
 
-/* ---------- intake form: quiet fields on black ---------- */
+/* ---------- intake form: quiet fields on white ---------- */
 
 .intake-form { margin: 0 auto 24px; max-width: var(--narrow); }
 
@@ -504,7 +507,7 @@ tbody tr:hover td { background: transparent; }
   margin: 0 auto;
 }
 
-.intake-submit:hover { background: #0077ed; }
+.intake-submit:hover { background: #004a99; }
 .intake-submit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Honeypot: humans never see it, bots fill it. */
